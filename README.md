@@ -6,6 +6,7 @@
 [![Website](https://img.shields.io/badge/website-planrelay.com-526d38)](https://planrelay.com)
 [![MCP Transport](https://img.shields.io/badge/MCP-Streamable%20HTTP-26352b)](https://api.planrelay.com/.well-known/mcp.json)
 [![Protocol](https://img.shields.io/badge/protocol-2026--07--28-58665c)](https://api.planrelay.com/llms.txt)
+[![PlanRelay MCP connector](https://glama.ai/mcp/connectors/com.planrelay/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.planrelay/mcp)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Coding agents ship code 5× faster — which makes **product decisions and visual PR sign-off** the bottleneck. Instead of letting Claude Code, Codex, Pi, Antigravity, or T3 Code silently guess UX edge cases (or block your terminal), **PlanRelay** routes product questions to Slack while the agent keeps building on a marked reversible default, saves every confirmed answer to **Workspace Product Memory**, and posts a green **`planrelay/sign-off`** GitHub commit check on the **exact reviewed commit SHA** when a teammate clicks **Accept**.
