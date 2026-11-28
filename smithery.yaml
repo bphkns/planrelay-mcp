@@ -1,0 +1,20 @@
+# Smithery remote MCP configuration for PlanRelay
+# Hosted Streamable HTTP endpoint: https://api.planrelay.com/mcp
+# Obtain a free personal pr_mcp_... token via https://api.planrelay.com/slack/install
+# or self-provision via POST https://api.planrelay.com/agent/register
+startCommand:
+  type: http
+  configSchema:
+    type: object
+    required:
+      - bearerToken
+    properties:
+      bearerToken:
+        type: string
+        title: PlanRelay MCP Bearer Token
+        description: "Personal pr_mcp_... token from https://api.planrelay.com/slack/install or POST https://api.planrelay.com/agent/register"
+      endpointUrl:
+        type: string
+        title: MCP Endpoint URL
+        default: "https://api.planrelay.com/mcp"
+        description: "PlanRelay Streamable HTTP MCP endpoint"
