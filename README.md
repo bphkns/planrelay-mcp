@@ -9,7 +9,7 @@
 [![PlanRelay MCP connector](https://glama.ai/mcp/connectors/com.planrelay/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/com.planrelay/mcp)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Coding agents ship code 5× faster — which makes **product decisions and visual PR sign-off** the bottleneck. Instead of letting Claude Code, Codex, Pi, Antigravity, or T3 Code silently guess UX edge cases (or block your terminal), **PlanRelay** routes product questions to Slack while the agent keeps building on a marked reversible default, saves every confirmed answer to **Workspace Product Memory**, and posts a green **`planrelay/sign-off`** GitHub commit check on the **exact reviewed commit SHA** when a teammate clicks **Accept**.
+When coding agents ship fast, product decisions and visual PR sign-off become the bottleneck. Instead of letting Claude Code, Codex, Pi, Antigravity, or T3 Code guess UX edge cases silently (or block your terminal), **PlanRelay** posts product questions to Slack while the agent keeps building on a marked reversible default, saves confirmed answers to **Workspace Product Memory**, and sets a green **`planrelay/sign-off`** GitHub commit check on the **exact reviewed commit SHA** when a teammate clicks **Accept**.
 
 ```mermaid
 flowchart LR
@@ -26,7 +26,7 @@ flowchart LR
 
 ## 30-Second Quickstart
 
-### Option A — Team Workspace (Slack + GitHub + 1-Line Agent Setup)
+### Option A: Team Workspace (Slack + GitHub + 1-Line Agent Setup)
 
 1. **[Connect PlanRelay to Slack](https://api.planrelay.com/slack/install?ref=github_mcp)** *(Free forever: 1 seat · 50 Slack executions/month · no credit card required)*.
 2. Copy your personal `pr_mcp_...` setup command from the onboarding portal and run it in your repo root:
@@ -37,7 +37,7 @@ curl -fsSL https://api.planrelay.com/setup.sh?ref=github_mcp | sh -s -- <YOUR_PR
 
 That single command configures **Claude Code, Codex, Pi, Antigravity (AGY), and T3 Code** (pass `--agent claude|codex|pi|agy|t3` to target one), installs the `planrelay` Agent Skill, and wires non-blocking Slack auto-resume hooks.
 
-### Option B — Direct Streamable HTTP MCP Config
+### Option B: Direct Streamable HTTP MCP Config
 
 Use the hosted endpoint **`https://api.planrelay.com/mcp`** directly in any Streamable HTTP MCP client:
 
@@ -70,7 +70,7 @@ url = "https://api.planrelay.com/mcp"
 Authorization = "Bearer <YOUR_PR_MCP_TOKEN>"
 ```
 
-### Option C — Autonomous Agent Self-Registration (Zero-Click Sandbox)
+### Option C: Autonomous Agent Self-Registration (Zero-Click Sandbox)
 
 Coding agents can self-provision a Free workspace and personal `pr_mcp_...` Bearer token in one HTTP call:
 
@@ -103,7 +103,7 @@ The skill lives at [skills/planrelay/SKILL.md](skills/planrelay/SKILL.md) and is
 | `get_spec` | Read the active feature spec, `specVersion`, decisions, linked PRs, and confirmed GitHub CI checks. |
 | `get_product_memory` | Search verified Workspace Product Decision Memory by area (`billing`, `settings`, `emails`, etc.) before coding. |
 | `start_feature` | Propose a Draft Spec v0 and sync an interactive card to Slack. |
-| `ask_decision` | Surface a product/UX ambiguity with 2–4 options and a reversible `provisionalDefault` so coding never stalls. |
+| `ask_decision` | Surface a product/UX ambiguity with 2-4 options and a reversible `provisionalDefault` so coding never stalls. |
 | `check_updates` | Check for Slack confirmations, switched decisions, thread replies, or review feedback since `sinceVersion`. |
 | `wait_for_updates` | Zero-CPU long-poll wakeup that returns the moment a human acts in Slack. |
 | `create_upload_url` | Mint a short-lived pre-signed R2 HTTPS `PUT` URL for Desktop/Mobile UI screenshots (zero base64 in context). |
@@ -136,7 +136,7 @@ The skill lives at [skills/planrelay/SKILL.md](skills/planrelay/SKILL.md) and is
 - **Per-workspace isolation:** Every workspace runs in its own isolated Cloudflare Durable Object SQLite database.
 - **Encrypted credentials:** Slack bot tokens are encrypted at rest with AES-256-GCM; MCP bearer tokens are stored only as SHA-256 hashes.
 - **Ephemeral screenshots:** Staging UI screenshots in Cloudflare R2 expire automatically after 24 hours.
-- **Humans stay in control:** Clicking **Accept** in Slack sets an advisory `planrelay/sign-off` commit status on that exact SHA — **PlanRelay never auto-merges PRs or deploys code**.
+- **Humans stay in control:** Clicking **Accept** in Slack sets an advisory `planrelay/sign-off` commit status on that exact SHA. **PlanRelay never auto-merges PRs or deploys code.**
 
 ---
 
