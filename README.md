@@ -37,7 +37,19 @@ curl -fsSL https://api.planrelay.com/setup.sh?ref=github_mcp | sh -s -- <YOUR_PR
 
 That single command configures **Claude Code, Codex, Pi, Antigravity (AGY), and T3 Code** (pass `--agent claude|codex|pi|agy|t3` to target one), installs the `planrelay` Agent Skill, and wires non-blocking Slack auto-resume hooks.
 
-### Option B: Direct Streamable HTTP MCP Config
+### Option B: No Slack Admin Yet? 1-Command Zero-Click MCP Sandbox
+
+Try PlanRelay immediately from your terminal or coding agent with zero OAuth clicks. This self-provisions a Free workspace and personal `pr_mcp_...` Bearer token in one call (connect Slack anytime later):
+
+```sh
+curl -sS -X POST https://api.planrelay.com/agent/register?ref=github_mcp \
+  -H "Content-Type: application/json" \
+  -d '{"workspaceName":"My App","agentName":"Claude Code","toolName":"Claude Code","repo":"org/repo"}'
+```
+
+Returns `{ workspaceId, token, mcpUrl, mcpConfig, setupCommand, slackInstallUrl, onboardingUrl }`.
+
+### Option C: Direct Streamable HTTP MCP Config
 
 Use the hosted endpoint **`https://api.planrelay.com/mcp`** directly in any Streamable HTTP MCP client:
 
@@ -69,18 +81,6 @@ url = "https://api.planrelay.com/mcp"
 [mcp_servers.planrelay.http_headers]
 Authorization = "Bearer <YOUR_PR_MCP_TOKEN>"
 ```
-
-### Option C: Autonomous Agent Self-Registration (Zero-Click Sandbox)
-
-Coding agents can self-provision a Free workspace and personal `pr_mcp_...` Bearer token in one HTTP call:
-
-```sh
-curl -sS -X POST https://api.planrelay.com/agent/register \
-  -H "Content-Type: application/json" \
-  -d '{"workspaceName":"My App","agentName":"Claude Code","toolName":"Claude Code","repo":"org/repo"}'
-```
-
-Returns `{ workspaceId, token, mcpUrl, mcpConfig, setupCommand, slackInstallUrl, onboardingUrl }`.
 
 ---
 
